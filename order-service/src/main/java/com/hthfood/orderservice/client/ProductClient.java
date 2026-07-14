@@ -20,6 +20,7 @@ public class ProductClient {
     private final RestClient restClient;
 
     public ProductDto getProductById(Long productId) {
+
         List<ServiceInstance> instances = discoveryClient.getInstances(SERVICE_ID);
 
         if (instances == null || instances.isEmpty()) {
