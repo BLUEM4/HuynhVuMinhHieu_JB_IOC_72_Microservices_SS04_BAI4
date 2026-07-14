@@ -21,9 +21,6 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Trong kien truc microservices, Order KHONG join truc tiep sang bang
-    // Customer/Product cua service khac. Chi luu id, khi can chi tiet thi
-    // goi API sang customer-service / product-service (hoac dung Feign Client).
     @NotNull(message = "customerId khong duoc de trong")
     @Column(nullable = false)
     private Long customerId;

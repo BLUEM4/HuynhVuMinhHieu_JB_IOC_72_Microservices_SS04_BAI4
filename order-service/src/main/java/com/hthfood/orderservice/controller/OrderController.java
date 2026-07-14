@@ -1,5 +1,8 @@
 package com.hthfood.orderservice.controller;
 
+import com.hthfood.orderservice.client.ProductClient;
+import com.hthfood.orderservice.client.ProductLoadBalancerClient;
+import com.hthfood.orderservice.dto.ProductDto;
 import com.hthfood.orderservice.model.Order;
 import com.hthfood.orderservice.model.OrderStatus;
 import com.hthfood.orderservice.service.OrderService;
@@ -17,6 +20,8 @@ import java.util.List;
 public class OrderController {
 
     private final OrderService orderService;
+    private final ProductClient productClient;
+    private final ProductLoadBalancerClient productLoadBalancerClient;
 
     @GetMapping
     public ResponseEntity<List<Order>> getAll() {
@@ -31,6 +36,16 @@ public class OrderController {
     @GetMapping("/customer/{customerId}")
     public ResponseEntity<List<Order>> getByCustomer(@PathVariable Long customerId) {
         return ResponseEntity.ok(orderService.findByCustomerId(customerId));
+    }
+
+    @GetMapping("/getProduct/{productId}")
+    public ResponseEntity<ProductDto> getProduct(@PathVariable Long productId) {
+        return ResponseEntity.ok(productClient.getProductById(productId));
+    }
+
+    @GetMapping("/getProduct2/{productId}")
+    public ResponseEntity<ProductDto> getProduct2(@PathVariable Long productId) {
+        return ResponseEntity.ok(productLoadBalancerClient.getProductById(productId));
     }
 
     @PostMapping
@@ -50,3 +65,4 @@ public class OrderController {
         return ResponseEntity.noContent().build();
     }
 }
+
